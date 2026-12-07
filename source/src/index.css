@@ -1,0 +1,32 @@
+:root{color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:#F2F5F9;color:#0F172A;font:15px/1.5 Inter,system-ui,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:8px 18px;background:#081120;color:#C9D4E3;min-height:48px}
+.top .brand{display:flex;align-items:center;gap:10px;color:#FFFFFF;text-decoration:none;font-family:'Space Grotesk',Inter,sans-serif;font-weight:700;font-size:15px}
+.top .mark{width:26px;height:26px;border-radius:7px;background:#2F7BD9;display:flex;align-items:center;justify-content:center}
+.top nav{display:flex;gap:4px;flex-wrap:wrap}
+.top nav a{color:#C9D4E3;text-decoration:none;font-size:14px;font-weight:600;padding:7px 12px;border-radius:8px}
+.top nav a:hover{background:#13233A;color:#FFFFFF}
+.top nav a[aria-current=page]{background:#1F3456;color:#FFFFFF}
+.top .note{margin-left:auto;font-size:12px;color:#9FB0C6}
+.top a:focus-visible,.lobby a:focus-visible{outline:2px solid #7DB3F0;outline-offset:2px}
+
+.lobby{max-width:1180px;margin:0 auto;padding:clamp(28px,5vw,64px) max(4vw,16px) 64px}
+.lobby h1{font-family:'Space Grotesk',Inter,sans-serif;font-size:clamp(30px,4vw,44px);line-height:1.08;margin:0 0 10px;text-wrap:balance}
+.lobby .lede{font-size:17px;color:#334155;max-width:68ch;margin:0 0 28px}
+.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
+.door{background:#FFFFFF;border:1px solid #E1E7EF;border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.door .head{background:#0E1A2B;color:#FFFFFF;padding:22px 22px 20px;display:flex;flex-direction:column;gap:6px}
+.door .head h2{margin:0;font-family:'Space Grotesk',Inter,sans-serif;font-size:24px}
+.door .head p{margin:0;color:#C9D4E3;font-size:14px}
+.door .who{font-size:12px;color:#9FB0C6}
+.door .body{padding:18px 22px 22px;display:flex;flex-direction:column;gap:14px;flex:1}
+.door ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:4px 14px}
+.door li a{display:block;padding:6px 0;color:#0B5FA5;text-decoration:none;font-size:14px;font-weight:500;border-bottom:1px solid #EEF2F6}
+.door li a:hover{color:#08467A;text-decoration:underline}
+.door .go{align-self:flex-start;margin-top:auto;display:inline-flex;align-items:center;height:44px;padding:0 18px;border-radius:10px;background:#0B5FA5;color:#FFFFFF;font-weight:600;text-decoration:none}
+.door .go:hover{background:#08467A}
+.how{margin-top:24px;font-size:13px;color:#475569;max-width:80ch}
+.state{max-width:720px;margin:64px auto;padding:0 16px;font-size:15px;color:#334155}
