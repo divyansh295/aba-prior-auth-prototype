@@ -42,7 +42,6 @@ function TopBar() {
         <Link to="/parent" aria-current={cur('parent')}>Parent link</Link>
         <Link to="/doctor" aria-current={cur('doctor')}>Doctor's office</Link>
       </nav>
-      <span className="note">Clickable prototype · fictional data · dated Mon 4 Jan 2027</span>
     </header>
   );
 }
