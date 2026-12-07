@@ -4,7 +4,13 @@ Seven views of the product (Super admin, Clinic admin, Coordinator, BCBA, Billin
 
 ## View it
 
-Double-click **index.html**. It opens the start page in your browser; everything else is linked from there. It is one self-contained file, so you can also email it or put it on a shared drive. (Fonts load from Google when you are online; offline it falls back to a system font.)
+Double-click **index.html**. It opens the Start page in your browser; everything else is linked from there. Each view asks for its own password the first time it is opened on a browser. (Fonts load from Google when you are online; offline it falls back to a system font.)
+
+## Passwords
+
+The Start page is open. Each of the seven views is its own page, locked with its own password: `super-admin.html`, `clinic-admin.html`, `coordinator.html`, `bcba.html`, `billing.html`, `parent.html` and `doctor.html`. A view is encrypted (AES-256-GCM, key from PBKDF2-SHA-256 with 600,000 rounds) and opens only with its password; it holds none of the other views. The passwords are not stored in any of these files. Once a view is opened, that browser remembers it.
+
+Give each person the address of their view and its password. Keep the GitHub repository private: the `source` folder has every screen unencrypted.
 
 ## Put it on Vercel
 
@@ -12,7 +18,7 @@ Double-click **index.html**. It opens the start page in your browser; everything
 2. In Vercel, choose **Add New → Project** and import the repository.
 3. Leave every setting as it is (no build command is needed) and click **Deploy**.
 
-Vercel serves `index.html`, and `vercel.json` makes every address work when opened directly or refreshed, for example `https://your-project.vercel.app/bcba/plan-drafter`. The `source` folder is not published.
+Vercel serves the pages as they are, and `vercel.json` sends each address to its view, so every address works when opened directly or refreshed, for example `https://your-project.vercel.app/bcba/plan-drafter`. The `source` folder is not published.
 
 Already deployed an earlier version? Replace the files in your repository with these; Vercel redeploys on its own.
 
@@ -23,19 +29,21 @@ The editable React + Vite code is in `source/`. You need Node.js 18 or newer.
 ```bash
 cd source
 npm install
-npm run dev        # live preview at http://localhost:5173
-npm run release    # rebuilds the top-level index.html with your changes
+npm run dev        # live preview of every screen, unlocked, at http://localhost:5173
+ABA_PASSWORDS=/path/to/passwords.json npm run release   # rebuilds the Start page and the seven locked views
 ```
+
+`passwords.json` holds one password per view: `{"admin": "...", "clinic": "...", "coord": "...", "bcba": "...", "billing": "...", "parent": "...", "doctor": "..."}`. Keep it outside this folder and never commit it. Rebuilding with the same passwords keeps them; rebuilding with new ones changes them (browsers that remembered a view will ask again).
 
 Each screen is one file in `source/src/pages/`. Its sample data, tabs and button behaviour are in `renderVals()` near the top of the file, and the layout is in `render()` below it. Sidebars and their number badges are in `source/src/components/`. Addresses and titles are in `source/src/routes.js`.
 
 ## Addresses
 
-On Vercel the addresses are clean, as below. When index.html is opened as a file, the same address follows a `#`, for example `index.html#/bcba/plan-drafter`.
+On Vercel the addresses are clean, as below. When the pages are opened as files, the same address follows the view’s own file and a `#`, for example `bcba.html#/bcba/plan-drafter`.
 
 | Address | Screen |
 |---|---|
-| `/` | Start page with all seven views |
+| `/` | Start page with all seven views (open) |
 | | **Super admin (Citrusbug, signed in as Divyansh)** |
 | `/super-admin` | Overview |
 | `/super-admin/clinics` | Clinics |

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>__LABEL__ · ABA Auth Platform</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%232F7BD9%27/%3E%3Cpath d=%27M9 16.5l4.5 4.5L23 11.5%27 fill=%27none%27 stroke=%27%23fff%27 stroke-width=%273%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <style>
+      :root{color-scheme:light}
+      *{box-sizing:border-box}
+      body{margin:0;background:#F2F5F9;color:#0F172A;font:15px/1.5 Inter,system-ui,sans-serif}
+      @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+      .top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:8px 18px;background:#081120;color:#C9D4E3;min-height:48px}
+      .top .brand{display:flex;align-items:center;gap:10px;color:#FFFFFF;text-decoration:none;font-family:'Space Grotesk',Inter,sans-serif;font-weight:700;font-size:15px}
+      .top .mark{width:26px;height:26px;border-radius:7px;background:#2F7BD9;display:flex;align-items:center;justify-content:center}
+      .top nav{display:flex;gap:4px;flex-wrap:wrap}
+      .top nav a{color:#C9D4E3;text-decoration:none;font-size:14px;font-weight:600;padding:7px 12px;border-radius:8px}
+      .top nav a:hover{background:#13233A;color:#FFFFFF}
+      .top nav a[aria-current=page]{background:#1F3456;color:#FFFFFF}
+      .top a:focus-visible{outline:2px solid #7DB3F0;outline-offset:2px}
+      .lock{max-width:460px;margin:0 auto;padding:clamp(28px,8vw,72px) 16px 64px}
+      .lock[hidden]{display:none}
+      .card{background:#FFFFFF;border:1px solid #E1E7EF;border-radius:16px;overflow:hidden}
+      .card .head{background:#0E1A2B;color:#FFFFFF;padding:22px 22px 20px;display:flex;flex-direction:column;gap:6px}
+      .card .who{display:flex;align-items:center;gap:6px;font-size:12px;color:#9FB0C6}
+      .card h1{margin:0;font-family:'Space Grotesk',Inter,sans-serif;font-size:24px;line-height:1.2}
+      .card .head p{margin:0;color:#C9D4E3;font-size:14px}
+      form{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px}
+      label{font-size:14px;font-weight:600;color:#0F172A}
+      .field{display:flex;gap:8px}
+      input{flex:1;min-width:0;height:44px;padding:0 12px;border:1px solid #C5D0DD;border-radius:10px;font:16px Inter,system-ui,sans-serif;color:#0F172A;background:#FFFFFF}
+      input:focus-visible,button:focus-visible{outline:2px solid #2F7BD9;outline-offset:2px}
+      input[aria-invalid=true]{border-color:#B42318}
+      .show{height:44px;padding:0 14px;border:1px solid #C5D0DD;border-radius:10px;background:#FFFFFF;color:#0B5FA5;font:600 14px Inter,system-ui,sans-serif;cursor:pointer}
+      .show:hover{background:#F2F5F9}
+      .open{align-self:flex-start;margin-top:8px;display:inline-flex;align-items:center;height:44px;padding:0 18px;border:0;border-radius:10px;background:#0B5FA5;color:#FFFFFF;font:600 15px Inter,system-ui,sans-serif;cursor:pointer}
+      .open:hover{background:#08467A}
+      .open[disabled]{background:#5B8DBF;cursor:progress}
+      .msg{margin:4px 0 0;min-height:22px;font-size:14px;color:#B42318}
+      .msg.busy{color:#334155}
+    </style>
+  </head>
+  <body>
+    <header class="top">
+      <a class="brand" href="/" data-file="index">
+        <span class="mark">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"></path></svg>
+        </span>
+        ABA Auth Platform
+      </a>
+      <nav aria-label="Panels">
+__NAV__
+      </nav>
+    </header>
+    <main class="lock" id="lock">
+      <div class="card">
+        <div class="head">
+          <span class="who">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
+            Locked view
+          </span>
+          <h1>__LABEL__</h1>
+          <p>Enter the password you were given to open this view.</p>
+        </div>
+        <form id="form" method="post" action="" onsubmit="return false" novalidate>
+          <input type="text" name="username" autocomplete="username" value="__LABEL__" hidden />
+          <label for="pw">Password</label>
+          <div class="field">
+            <input id="pw" name="password" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="msg" />
+            <button class="show" type="button" id="show" aria-controls="pw" aria-pressed="false">Show</button>
+          </div>
+          <p class="msg" id="msg" role="status" aria-live="polite"></p>
+          <button class="open" type="submit" id="open">Open __LABEL__</button>
+        </form>
+      </div>
+    </main>
+    <script id="locked" type="application/json">__DATA__</script>
+    <script>
+      (function () {
+        var BASE = '__BASE__';
+        var FILE = '__FILE__';
+        var STORE = 'aba-lock:' + FILE;
+        var fromDisk = location.protocol === 'file:';
+
+        // Opened as /coordinator.html on the web: move to the view's own address.
+        if (!fromDisk && /\.html$/.test(location.pathname)) {
+          location.replace(BASE + location.search + location.hash);
+          return;
+        }
+        // Opened from disk: links go to the other files in the same folder.
+        if (fromDisk) {
+          document.querySelectorAll('a[data-file]').forEach(function (a) {
+            var f = a.getAttribute('data-file');
+            a.href = f + '.html' + (f === 'index' ? '' : '#' + a.getAttribute('href'));
+          });
+          if (!location.hash || location.hash === '#' || location.hash === '#/') {
+            history.replaceState(null, '', '#' + BASE);
+          }
+        }
+
+        var data = JSON.parse(document.getElementById('locked').textContent);
+        var lock = document.getElementById('lock');
+        var form = document.getElementById('form');
+        var pw = document.getElementById('pw');
+        var msg = document.getElementById('msg');
+        var open = document.getElementById('open');
+        var show = document.getElementById('show');
+        var subtle = window.crypto && window.crypto.subtle;
+
+        function bytes(b64) {
+          var s = atob(b64), out = new Uint8Array(s.length);
+          for (var i = 0; i < s.length; i++) out[i] = s.charCodeAt(i);
+          return out;
+        }
+        function b64(buf) {
+          var s = '', a = new Uint8Array(buf);
+          for (var i = 0; i < a.length; i++) s += String.fromCharCode(a[i]);
+          return btoa(s);
+        }
+        function remember(value) {
+          try {
+            if (value) localStorage.setItem(STORE, value);
+            else localStorage.removeItem(STORE);
+          } catch (e) {}
+        }
+        function remembered() {
+          try { return localStorage.getItem(STORE); } catch (e) { return null; }
+        }
+        function decrypt(key) {
+          return subtle.decrypt({ name: 'AES-GCM', iv: bytes(data.iv) }, key, bytes(data.data)).then(function (plain) {
+            return new TextDecoder().decode(plain);
+          });
+        }
+        function keyFor(password) {
+          return subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey']).then(function (base) {
+            return subtle.deriveKey({ name: 'PBKDF2', salt: bytes(data.salt), iterations: data.iter, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, true, ['decrypt']);
+          });
+        }
+        // Replace this page with the view once this page has been read to the end
+        // (replacing it earlier would add the view below the lock instead).
+        function showView(html) {
+          function swap() {
+            setTimeout(function () {
+              document.open();
+              document.write(html);
+              document.close();
+            }, 0);
+          }
+          if (document.readyState !== 'loading') swap();
+          else document.addEventListener('DOMContentLoaded', swap, { once: true });
+        }
+        function say(text, busy) {
+          msg.textContent = text;
+          msg.className = busy ? 'msg busy' : 'msg';
+        }
+
+        show.addEventListener('click', function () {
+          var on = pw.type === 'password';
+          pw.type = on ? 'text' : 'password';
+          show.textContent = on ? 'Hide' : 'Show';
+          show.setAttribute('aria-pressed', on ? 'true' : 'false');
+          pw.focus();
+        });
+
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          if (!subtle) { say('This page needs a secure (https) connection to open.'); return; }
+          var value = pw.value.trim();
+          if (!value) { pw.setAttribute('aria-invalid', 'true'); say('Enter the password.'); pw.focus(); return; }
+          open.disabled = true;
+          say('Checking the password…', true);
+          var key;
+          keyFor(value)
+            .then(function (k) { key = k; return decrypt(k); })
+            .then(function (html) {
+              return subtle.exportKey('raw', key).then(function (raw) {
+                remember(b64(raw));
+                showView(html);
+              });
+            })
+            .catch(function () {
+              open.disabled = false;
+              pw.setAttribute('aria-invalid', 'true');
+              say('That password doesn’t match. Check it and try again.');
+              pw.select();
+            });
+        });
+        pw.addEventListener('input', function () { pw.removeAttribute('aria-invalid'); if (!open.disabled) say(''); });
+
+        // Opened before on this browser: open straight away.
+        var saved = subtle && remembered();
+        if (saved) {
+          lock.hidden = true;
+          subtle.importKey('raw', bytes(saved), { name: 'AES-GCM' }, true, ['decrypt'])
+            .then(decrypt)
+            .then(showView)
+            .catch(function () { remember(null); lock.hidden = false; pw.focus(); });
+        } else {
+          pw.focus();
+        }
+      })();
+    </script>
+  </body>
+</html>

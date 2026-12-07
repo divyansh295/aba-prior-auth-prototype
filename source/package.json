@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "release": "vite build && node -e \"require('fs').copyFileSync('dist/index.html','../index.html')\""
+    "release": "node scripts/release.mjs"
   },
   "dependencies": {
     "react": "18.3.1",

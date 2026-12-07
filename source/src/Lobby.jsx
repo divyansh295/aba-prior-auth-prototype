@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { ViewLink } from './view.jsx';
 import { ROUTES } from './routes.js';
 
 const DOORS = [
@@ -28,10 +28,10 @@ export default function Lobby() {
             <div className="body">
               <ul>
                 {ROUTES.filter((r) => r.panel === d.key).map((r) => (
-                  <li key={r.path}><Link to={r.path}>{r.label}</Link></li>
+                  <li key={r.path}><ViewLink to={r.path}>{r.label}</ViewLink></li>
                 ))}
               </ul>
-              <Link className="go" to={d.to}>{d.cta}</Link>
+              <ViewLink className="go" to={d.to}>{d.cta}</ViewLink>
             </div>
           </article>
         ))}

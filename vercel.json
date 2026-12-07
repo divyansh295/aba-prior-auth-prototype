@@ -1,3 +1,64 @@
 {
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  "rewrites": [
+    {
+      "source": "/super-admin",
+      "destination": "/super-admin.html"
+    },
+    {
+      "source": "/super-admin/:path*",
+      "destination": "/super-admin.html"
+    },
+    {
+      "source": "/clinic-admin",
+      "destination": "/clinic-admin.html"
+    },
+    {
+      "source": "/clinic-admin/:path*",
+      "destination": "/clinic-admin.html"
+    },
+    {
+      "source": "/coordinator",
+      "destination": "/coordinator.html"
+    },
+    {
+      "source": "/coordinator/:path*",
+      "destination": "/coordinator.html"
+    },
+    {
+      "source": "/bcba",
+      "destination": "/bcba.html"
+    },
+    {
+      "source": "/bcba/:path*",
+      "destination": "/bcba.html"
+    },
+    {
+      "source": "/billing",
+      "destination": "/billing.html"
+    },
+    {
+      "source": "/billing/:path*",
+      "destination": "/billing.html"
+    },
+    {
+      "source": "/parent",
+      "destination": "/parent.html"
+    },
+    {
+      "source": "/parent/:path*",
+      "destination": "/parent.html"
+    },
+    {
+      "source": "/doctor",
+      "destination": "/doctor.html"
+    },
+    {
+      "source": "/doctor/:path*",
+      "destination": "/doctor.html"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
 }
